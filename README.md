@@ -7,7 +7,7 @@ Code used for generating Character SVGs for The Zoo of Numbers Generation 7
 - Python 3.14 or higher (older versions may work, but we don't guarantee it will work)
 - The following Python libraries:
    - drawsvg (`python3 -m pip install "drawsvg[all]"`, license: MIT)
-   - svgpathtools (`python3 -m pip install svgpathtools"`, license: MIT)
+   - svgpathtools (`python3 -m pip install svgpathtools`, license: MIT)
 
 ## License
 
