@@ -60,6 +60,9 @@ def generate_zoo_character(opts):
           # Supplementary properties/elements (can be none, pouch, antlers, tall, hump, mane, dragon)
           # Note: Tall only works properly for nose: line, ear: lens, head: dual, mouth: none
 
+        "label": "1",
+          # The number to display on shirt.
+
         "female": False,
           # Makes it female, does some changes like eyelashes, kangaroos' pouches, etc.    
         
@@ -68,6 +71,21 @@ def generate_zoo_character(opts):
     }
     
     DEFAULT_HORN = "#fdfdc0"
+    
+    GLYPHS = {
+        "0": "M 8 0 C 12.5 0 16 3 16 12 S 12.5 24 8 24 C 3.5 24 0 21 0 12 S 3.5 0 8 0 Z M 8 3 C 5 3 4 5 4 12 S 5 21 8 21 C 11 21 12 19 12 12 S 11 3 8 3 Z",
+        "1": "M 10 0 V 21 H 16 V 24 H 0 V 21 H 6 V 7 L 3 10 V 6 L 9 0 H 10 Z",
+        "2": "M 4 7 C 4 3.5 6 3 8 3 S 12 3.5 12 7 S 8 17 0 24 H 16 V 21 H 7 C 11 17 16 12 16 6 S 10 0 8 0 S 0 0 0 7 H 4 Z",
+        "3": "M 4 7 C 4 3.5 6 3 8 3 C 10 3 12 4 12 7 C 12 10 7.5 11 6 11 V 13 C 7.5 13 12 14 12 17 C 12 20 10 21 8 21 C 6 21 4 20.5 4 17 H 0 C 0 20 3 24 8 24 S 16 21 16 18 S 16 13 12 12 C 16 11 16 9 16 6 C 16 3 13 0 8 0 C 3 0 0 4 0 7 H 4 Z",
+        "4": "M 9 0 H 13 L 4 15 H 10 V 11 H 14 V 15 H 16 V 18 H 14 V 24 H 10 V 18 H 0 V 15 L 10 0 Z",
+        "5": "M 0 0 H 16 V 3 H 4 V 10.5 C 8 8 16 9 16 18 C 16 22 12 24 8 24 S 0 22 0 17 H 4 C 4 20 6 21 8 21 S 12 20 12 17 S 9 10.5 4 14 H 0 V 0 Z",
+        "6": "M 8 8 C 13 8 16 11 16 16 S 13 24 8 24 S 0 21 0 16 S 2 8 10 0 H 15 L 8 8 Z M 8 11 C 5.5 11 4 13.5 4 16 S 5.5 21 8 21 S 12 18.5 12 16 S 10.5 11 8 11 Z",
+        "7": "M 0 0 H 16 L 8 24 H 4 L 11 4 H 0 V 0 Z",
+        "8": "M 8 0 C 13 0 16 2.5 16 7 S 11 12 12 12 C 13 12 16 14.5 16 18 S 13 24 8 24 S 0 20.5 0 17 S 5 12 4 12 C 3 12 0 9.5 0 6 S 3 0 8 0 Z M 8 3 C 6 3 4 3.5 4 6.5 S 6 10 8 10 S 12 8.5 12 6.5 S 10 3 8 3 Z M 8 14 C 6 14 4 14.5 4 17.5 S 6 21 8 21 S 12 19.5 12 17.5 S 10 14 8 14 Z",
+        "9": "M 8 16 C 3 16 0 13 0 8 S 3 0 8 0 S 16 3 16 8 S 14 16 6 24 H 1 L 8 16 Z M 8 13 C 10.5 13 12 11.5 12 8 S 10.5 3 8 3 S 4 5.5 4 8 S 5.5 13 8 13 Z",
+        
+        # 4, 10.5
+    } # glyph data for numbers, top-left is 0, 0 and size is 16 x 24
 
     # The Zoo of Numbers character size: 300 x 440
     d = draw.Drawing(300, 440, origin=(0, 0))
@@ -247,6 +265,10 @@ def generate_zoo_character(opts):
         neck = draw.Rectangle(132, 175, 36, 50, fill=LOOKS["bodyColor"], stroke="#000000", stroke_width=1)
     else:
         neck = None
+        
+    # Body Labels
+    label = draw.Group()
+    label.append(draw.Path(pp(GLYPHS["9"]).translated(145 + 280j).d(), fill="#000000")) # DON'T FORGET TO CHANGE THIS!!
 
     # Left Arm
     armPath = pp("M 3 0 L 0 100 L 20 100 L 17 0")
@@ -295,6 +317,7 @@ def generate_zoo_character(opts):
     if LOOKS["supplements"] == "dragon":
         d.append(wingL)    
     d.append(body)
+    d.append(label)
     d.append(armL)
     d.append(head)
     d.append(horn)
