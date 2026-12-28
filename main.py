@@ -559,10 +559,12 @@ def generate_official_gen_7_character(n):
     
     SKIN1 = ATT["skin"]
     SKIN1 = SKIN1[0] # color processing
-    if (ATT["species"] in [1, 12]):
-        SKIN1 &= 0xffbf5f
-    elif (ATT["species"] in [18]):
-        SKIN1 &= 0xffff3f
+    SOL = ATT["skin"][1]
+    if (not SOL):
+        if (ATT["species"] in [1, 12]):
+            SKIN1 &= 0xffbf5f
+        elif (ATT["species"] in [18]):
+            SKIN1 &= 0xffff3f
     SKIN1 = int_to_hex(SKIN1)
     SKIN2 = hex_to_int(SKIN1) # more color processing
     if (ATT["species"] in [10]):
@@ -571,7 +573,6 @@ def generate_official_gen_7_character(n):
         SKIN2 = ((65536 * min(((SKIN2 & 0xff0000) >> 16) // 2 * 3, 255)) + ((256 * min(((SKIN2 & 0x00ff00) >> 8) // 2 * 3, 255)) + ((1 * min((SKIN2 & 0x0000ff) // 2 * 3, 255)))))
 
     SKIN2 = int_to_hex(SKIN2)
-    SOL = ATT["skin"][1]
     
     ATTRIBUTES = SPECIES_MAP[ATT["species"]]
     generate_zoo_character(primary_color=SKIN1, secondary_color=SKIN2, cloth_color=ATT["clothes"], nose=ATTRIBUTES["nose"], tail=ATTRIBUTES["tail"], ear=ATTRIBUTES["ear"], head=ATTRIBUTES["head"], mouth=ATTRIBUTES["mouth"], supplements=ATTRIBUTES["supplements"], label=n, female=ATT["gender"] == 1, cap=ATT["has_cap"], solid=SOL, official=True)
