@@ -46,6 +46,18 @@ def evil(n):
     '''
     return bin(n).count("1") % 2 == 0
 
+def has_cap(n):
+    '''
+    True if the character should have a cap, False if not.
+    '''
+    if (n == 0):
+        return False
+    elif (n % 10 == 0):
+        return True
+    elif (n in [7, 10, 26, 41, 75]):
+        return True
+    return evil(n)
+
 def get_zoo_gender(n):
     '''
     Get the gender of a The Zoo of Numbers character.
@@ -54,6 +66,8 @@ def get_zoo_gender(n):
     '''
     if (n < 10):
         return [0, 0, 1, 0, 1, 0, 1, 0, 0, 1][n]
+    elif (n in [26, 41, 75]):
+        return 0
     elif (n % 10 == 0 and n < 100):
         return 0
     elif (n % 10 == 0):
@@ -67,6 +81,10 @@ def get_zoo_species(n):
     '''
     if (n < 10):
         return [19, 2, 14, 18, 17, 6, 7, 5, 0, 8][n]
+    elif (n in [26, 41]):
+        return 3
+    elif (n == 75):
+        return 14
     elif (n == 10):
         return 5
     elif (n % 10 == 0):
@@ -90,21 +108,33 @@ def get_shirt_color(n):
     '''
     if (n == 0):
         return 16777215
+    if (n in [7, 10, 26, 41, 75]):
+        return 6720767
     if (n % 10 == 0 and n >= 100):
         return get_shirt_color(n // 10)
     return ((get_shirt_color(n // 10) * 7) + (5263113 * (n ** 2))) % 16777216
 
 def get_skin_color(n):
     '''
-    Get the raw skin color of a The Zoo of Numbers character, returns an int between 0 to 16777215.
+    Get a tuple:
+        0 - Raw skin color of a The Zoo of Numbers character, returns an int between 0 to 16777215.
+        1 - Whether it's solid or not.
     
     Use int_to_hex to convert integers into hex color codes.
     '''
     if (n == 0):
-        return 13684944
+        return (13684944, False)
+    if (n == 26):
+        return (642865, False)
+    if (n == 75):
+        return (7912159, False)
+    if (n % 34 == 0 or n in [21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946, 17711, 28657, 46368, 75025, 29, 47, 76, 123, 199, 322, 521, 843, 1364, 2207, 3571, 5778, 9349, 15127, 24476, 39603, 64079]):
+        return (0xf5cf11, True)
+    elif (n % 41 == 0 or n in [41, 99, 239, 577, 1393, 3363, 8119, 19601, 47321]):
+        return (0xb8b8b8, True)
     if (n % 10 == 0 and n >= 100):
         return get_skin_color(n // 10)
-    return ((get_skin_color(n // 10) * 7) + (15727310 * (n ** 3))) % 16777216
+    return (((get_skin_color(n // 10)[0] * 7) + (15727310 * (n ** 3))) % 16777216, False)
 
 # SPECIES NUMBERS
 #
@@ -179,11 +209,16 @@ def generate_zoo_character(**kwargs):
         "cap": kwargs["cap"],
           # If True then the character will have a cap with the same color as the shirt.    
         
+        "solid": kwargs["solid"],
+          # If True then the character will have a solid color body.    
+        
         "official": kwargs["official"]
           # Whether it's an official The Zoo of Numbers character. Do not set it to True unless accepted by the owner.
     }
     
-    DEFAULT_HORN = "#fdfdc0"
+    SOLID = LOOKS["solid"]
+
+    DEFAULT_HORN = LOOKS["bodyColor"] if SOLID else "#fdfdc0"    
     
     GLYPHS = {
         "0": "M 8 0 C 12.5 0 16 3 16 12 S 12.5 24 8 24 C 3.5 24 0 21 0 12 S 3.5 0 8 0 Z M 8 3 C 5 3 4 5 4 12 S 5 21 8 21 C 11 21 12 19 12 12 S 11 3 8 3 Z",
@@ -201,11 +236,11 @@ def generate_zoo_character(**kwargs):
     # The Zoo of Numbers character size: 300 x 440
     d = draw.Drawing(300, 440, origin=(0, 0))
 
-    eyeL = draw.Circle(138, 163 - (50 if LOOKS["supplements"] == "tall" else 0), 24, fill="#ffffff", stroke="#000000", stroke_width=1)
-    eyeLP = draw.Circle(138, 163 - (50 if LOOKS["supplements"] == "tall" else 0), 12, fill="#000000", stroke="#000000", stroke_width=1)
+    eyeL = draw.Circle(138, 163 - (50 if LOOKS["supplements"] == "tall" else 0), 24, fill=LOOKS["bodyColor"] if SOLID else "#ffffff", stroke="#000000", stroke_width=1)
+    eyeLP = draw.Circle(138, 163 - (50 if LOOKS["supplements"] == "tall" else 0), 12, fill=LOOKS["bodyColor"] if SOLID else"#000000", stroke="#000000", stroke_width=1)
 
-    eyeR = draw.Circle(188, 163 - (50 if LOOKS["supplements"] == "tall" else 0), 24, fill="#ffffff", stroke="#000000", stroke_width=1)
-    eyeRP = draw.Circle(188, 163 - (50 if LOOKS["supplements"] == "tall" else 0), 12, fill="#000000", stroke="#000000", stroke_width=1)
+    eyeR = draw.Circle(188, 163 - (50 if LOOKS["supplements"] == "tall" else 0), 24, fill=LOOKS["bodyColor"] if SOLID else"#ffffff", stroke="#000000", stroke_width=1)
+    eyeRP = draw.Circle(188, 163 - (50 if LOOKS["supplements"] == "tall" else 0), 12, fill=LOOKS["bodyColor"] if SOLID else"#000000", stroke="#000000", stroke_width=1)
 
     if LOOKS["female"]:
         eyeLL = draw.Path(d="M 114 113 L 104 93 L 124 103 Z" if LOOKS["supplements"] == "tall" else "M 114 163 L 104 143 L 124 153 Z", fill="#000000", stroke="#000000", stroke_width=1)
@@ -217,9 +252,9 @@ def generate_zoo_character(**kwargs):
     mouth = draw.Path(d="M 112 154 C 116 163 130 178 152 164" if LOOKS["supplements"] == "tall" else "M 112 204 C 116 213 130 228 152 214", fill="transparent", stroke="#000000", stroke_width=1)
     
     if LOOKS["mouth"] == "buck":
-        mouthE = draw.Path(d="M 120 214 Q 130 221 135 220 L 133 230 118 225 Z", fill="#ffffff", stroke="#000000", stroke_width=1)
+        mouthE = draw.Path(d="M 120 214 L 135 220 L 133 230 118 225 Z", fill=LOOKS["bodyColor"] if SOLID else"#ffffff", stroke="#000000", stroke_width=1)
     elif LOOKS["mouth"] == "saber":
-        mouthE = draw.Path(d="M 120 214 L 118 230 L 127 218", fill="#ffffff", stroke="#000000", stroke_width=1)
+        mouthE = draw.Path(d="M 120 214 L 118 230 L 127 218", fill=LOOKS["bodyColor"] if SOLID else"#ffffff", stroke="#000000", stroke_width=1)
     else:
         mouthE = None
 
@@ -228,18 +263,18 @@ def generate_zoo_character(**kwargs):
     if (LOOKS["tail"] == "thick" or LOOKS["tail"] == "fox" or LOOKS["tail"] == "skunk" or LOOKS["tail"] == "striped"):
         tail.append(draw.Path(d="M 120 350 Q 65 350 40 280 Q 105 275 120 330 Z", fill=LOOKS["bodyColor"], stroke="#000000", stroke_width=1))
         if (LOOKS["tail"] == "fox"):
-            tail.append(draw.Path(d="M 40 280 Q 55 278 66 281 L 50 303 Q 42 287 40 280 Z", fill=LOOKS["bodyColor2"], stroke="#000000", stroke_width=1))
+            tail.append(draw.Path(d="M 40 280 Q 55 278 66 281 L 50 303 Q 42 287 40 280 Z", fill=LOOKS["bodyColor"] if SOLID else LOOKS["bodyColor2"], stroke="#000000", stroke_width=1))
         if (LOOKS["tail"] == "skunk"):
-            tail.append(draw.Path(d="M 120 330 Q 105 275 40 280 L 120 340 Z", fill=LOOKS["bodyColor2"], stroke="#000000", stroke_width=1))
+            tail.append(draw.Path(d="M 120 330 Q 105 275 40 280 L 120 340 Z", fill=LOOKS["bodyColor"] if SOLID else LOOKS["bodyColor2"], stroke="#000000", stroke_width=1))
         if (LOOKS["tail"] == "striped"):
-            tail.append(draw.Path(d="M 67 281 L 53 309 L 60 319 L 77 283 Z", fill="#00000080", stroke="#000000", stroke_width=1))
-            tail.append(draw.Path(d="M 90 289 L 70 330 L 80 338 L 99 295 Z", fill="#00000080", stroke="#000000", stroke_width=1))
+            tail.append(draw.Path(d="M 67 281 L 53 309 L 60 319 L 77 283 Z", fill=LOOKS["bodyColor"] if SOLID else "#00000080", stroke="#000000", stroke_width=1))
+            tail.append(draw.Path(d="M 90 289 L 70 330 L 80 338 L 99 295 Z", fill=LOOKS["bodyColor"] if SOLID else "#00000080", stroke="#000000", stroke_width=1))
     elif (LOOKS["tail"] == "bushy"):
         tail.append(draw.Path(d="M 120 330 C 130 260 80 230 45 240 S 5 310 40 325 S 55 275 120 350", fill=LOOKS["bodyColor"], stroke="#000000", stroke_width=1))
     elif (LOOKS["tail"] == "spiky"):
-        tail.append(draw.Path(d="M 120 240 L 70 278 L 110 270 L 72 309 L 105 300 L 75 332 L 100 330 L 77 360 L 120 345", fill=LOOKS["bodyColor2"], stroke="#000000", stroke_width=1))
+        tail.append(draw.Path(d="M 120 240 L 70 278 L 110 270 L 72 309 L 105 300 L 75 332 L 100 330 L 77 360 L 120 345", fill=LOOKS["bodyColor"] if SOLID else LOOKS["bodyColor2"], stroke="#000000", stroke_width=1))
     elif (LOOKS["tail"] == "long" or LOOKS["tail"] == "mouse"):
-        tail.append(draw.Path(d="M 115 350 Q 40 320 65 255 Q 70 290 115 335", fill=("#f8e0f8" if LOOKS["tail"] == "mouse" else LOOKS["bodyColor"]), stroke="#000000", stroke_width=1))
+        tail.append(draw.Path(d="M 115 350 Q 40 320 65 255 Q 70 290 115 335", fill=(LOOKS["bodyColor"] if SOLID else ("#f8e0f8" if LOOKS["tail"] == "mouse" else LOOKS["bodyColor"])), stroke="#000000", stroke_width=1))
     elif (LOOKS["tail"] == "short"):
         tail.append(draw.Path(d="M 115 350 Q 80 355 70 320 Q 96 340 115 325", fill=LOOKS["bodyColor"], stroke="#000000", stroke_width=1))
     elif (LOOKS["tail"] == "long2"):
@@ -248,7 +283,7 @@ def generate_zoo_character(**kwargs):
         tail.append(draw.Path(d="M 140 350 Q 90 380 56 372 Q 75 398 35 368 Q 75 340 56 365 Q 65 370 115 350", fill=LOOKS["bodyColor"], stroke="#000000", stroke_width=1))
     elif (LOOKS["tail"] == "tuft" or LOOKS["tail"] == "tuft2"):
         tail.append(draw.Path(d="M 140 350 Q 90 380 35 365 Q 65 370 115 350", fill=LOOKS["bodyColor"], stroke="#000000", stroke_width=1))
-        tail.append(draw.Path(d="M 40 355 Q 30 345 35 365 Q 25 378 42 370 Q 48 380 48 367 Q 55 352 40 355 Z", fill=LOOKS["bodyColor2"] if LOOKS["tail"] == "tuft2" else "#000000", stroke="#000000", stroke_width=1))
+        tail.append(draw.Path(d="M 40 355 Q 30 345 35 365 Q 25 378 42 370 Q 48 380 48 367 Q 55 352 40 355 Z", fill=LOOKS["bodyColor"] if SOLID else (LOOKS["bodyColor2"] if LOOKS["tail"] == "tuft2" else "#000000"), stroke="#000000", stroke_width=1))
     elif (LOOKS["tail"] == "puff"):
         tail.append(draw.Circle(108, 350, 18, fill=LOOKS["bodyColor"], stroke="#000000", stroke_width=1))
     else:
@@ -256,9 +291,9 @@ def generate_zoo_character(**kwargs):
 
     # Nose
     if (LOOKS["nose"] == "ellipse"):
-        nose = draw.Ellipse(163, 195, 12, 6, fill="#000000", stroke="#000000", stroke_width=1)
+        nose = draw.Ellipse(163, 195, 12, 6, fill=LOOKS["bodyColor"] if SOLID else "#000000", stroke="#000000", stroke_width=1)
     elif (LOOKS["nose"] == "circle"):
-        nose = draw.Ellipse(163, 195, 12, 12, fill="#000000", stroke="#000000", stroke_width=1)
+        nose = draw.Ellipse(163, 195, 12, 12, fill=LOOKS["bodyColor"] if SOLID else "#000000", stroke="#000000", stroke_width=1)
     elif (LOOKS["nose"] == "line"):
         nose = draw.Line(156, 190 - (50 if LOOKS["supplements"] == "tall" else 0), 170, 190 - (50 if LOOKS["supplements"] == "tall" else 0), stroke="#000000", stroke_width=1)
     elif (LOOKS["nose"] == "trunk"):
@@ -269,7 +304,7 @@ def generate_zoo_character(**kwargs):
         if (not LOOKS["female"]):
             nose.append(draw.Path(d="M 145 190 L 170 186 L 145 202", fill=DEFAULT_HORN, stroke="#000000", stroke_width=1)) # elephant tusks
     elif (LOOKS["nose"] == "point"):
-        nose = draw.Path(d="M 222 175 L 242 175 Q 240 190 232 200 Z", fill="#000000", stroke="#000000", stroke_width=1)
+        nose = draw.Path(d="M 222 175 L 242 175 Q 240 190 232 200 Z", fill=LOOKS["bodyColor"] if SOLID else "#000000", stroke="#000000", stroke_width=1)
     else:
         nose = None
 
@@ -310,16 +345,16 @@ def generate_zoo_character(**kwargs):
     elif (LOOKS["supplements"] == "tall"):
         horn = draw.Group()
         horn.append(draw.Path(d="M 165 65 L 165 30 L 155 30 L 155 65", fill=LOOKS["bodyColor"], stroke="#000000", stroke_width=1))
-        horn.append(draw.Circle(160, 30, 9, fill="#000000", stroke="#000000", stroke_width=1))
+        horn.append(draw.Circle(160, 30, 9, fill=LOOKS["bodyColor"] if SOLID else "#000000", stroke="#000000", stroke_width=1))
         horn.append(draw.Path(d="M 135 65 L 135 30 L 145 30 L 145 65", fill=LOOKS["bodyColor"], stroke="#000000", stroke_width=1))
-        horn.append(draw.Circle(140, 30, 9, fill="#000000", stroke="#000000", stroke_width=1))
+        horn.append(draw.Circle(140, 30, 9, fill=LOOKS["bodyColor"] if SOLID else "#000000", stroke="#000000", stroke_width=1))
     else:
         horn = None
 
     # Head
     head = draw.Group()
     if (LOOKS["supplements"] == "mane" and not LOOKS["female"]):
-        head.append(draw.Path(d="M 115 247 Q 150 295 185 247 Q 244 250 228 193 Q 267 148 213 125 Q 202 67 150 95 Q 98 67 87 125 Q 33 148 72 193 Q 56 250 115 247 Z", fill=LOOKS["bodyColor2"], stroke="#000000", stroke_width=1))        
+        head.append(draw.Path(d="M 115 247 Q 150 295 185 247 Q 244 250 228 193 Q 267 148 213 125 Q 202 67 150 95 Q 98 67 87 125 Q 33 148 72 193 Q 56 250 115 247 Z", fill=LOOKS["bodyColor"] if SOLID else LOOKS["bodyColor2"], stroke="#000000", stroke_width=1))        
     if (LOOKS["head"] == "cat" or LOOKS["head"] == "otter"):
         head.append(draw.Line(210, 190, 240, 180, stroke="#000000", stroke_width=1))        
         head.append(draw.Line(208, 200, 240, 200, stroke="#000000", stroke_width=1))        
@@ -327,27 +362,27 @@ def generate_zoo_character(**kwargs):
     head.append(draw.Circle(150, 175 - (50 if LOOKS["supplements"] == "tall" else 0), 72, fill=LOOKS["bodyColor"], stroke="#000000", stroke_width=1))
     if (LOOKS["head"] == "dual" or LOOKS["head"] == "dual2" or LOOKS["head"] == "skunk" or LOOKS["head"] == "raccoon" or LOOKS["head"] == "tiger" or LOOKS["head"] == "cat"):
         if (LOOKS["head"] == "raccoon"):
-            head.append(draw.Circle(122.5, 165, 17.5, fill="#00000080", stroke="#000000", stroke_width=1))        
-            head.append(draw.Circle(202.5, 165, 17.5, fill="#00000080", stroke="#000000", stroke_width=1))
+            head.append(draw.Circle(122.5, 165, 17.5, fill=LOOKS["bodyColor"] if SOLID else "#00000080", stroke="#000000", stroke_width=1))        
+            head.append(draw.Circle(202.5, 165, 17.5, fill=LOOKS["bodyColor"] if SOLID else "#00000080", stroke="#000000", stroke_width=1))
 
         if (LOOKS["nose"] == "point"):
-            head.append(draw.Path(d="M 78 175 C 78 271 222 271 242 175 Z", fill=LOOKS["bodyColor2"], stroke="#000000", stroke_width=1))
+            head.append(draw.Path(d="M 78 175 C 78 271 222 271 242 175 Z", fill=LOOKS["bodyColor"] if SOLID else LOOKS["bodyColor2"], stroke="#000000", stroke_width=1))
         else:
-            head.append(draw.Path(d="M 78 125 C 78 221 222 221 222 125 Z" if LOOKS["supplements"] == "tall" else "M 78 175 C 78 271 222 271 222 175 Z", fill=LOOKS["bodyColor2"], stroke="#000000", stroke_width=1))
+            head.append(draw.Path(d="M 78 125 C 78 221 222 221 222 125 Z" if LOOKS["supplements"] == "tall" else "M 78 175 C 78 271 222 271 222 175 Z", fill=LOOKS["bodyColor"] if SOLID else LOOKS["bodyColor2"], stroke="#000000", stroke_width=1))
         
         if (LOOKS["head"] == "skunk"):
-            head.append(draw.Path(d="M 158 118 Q 165 130 160 142 Q 153 130 158 118 Z", fill=LOOKS["bodyColor2"], stroke="#000000", stroke_width=1))        
-            head.append(draw.Path(d="M 115 112 L 185 112 C 165 100 135 100 115 112 Z", fill=LOOKS["bodyColor2"], stroke="#000000", stroke_width=1))        
+            head.append(draw.Path(d="M 158 118 Q 165 130 160 142 Q 153 130 158 118 Z", fill=LOOKS["bodyColor"] if SOLID else LOOKS["bodyColor2"], stroke="#000000", stroke_width=1))        
+            head.append(draw.Path(d="M 115 112 L 185 112 C 165 100 135 100 115 112 Z", fill=LOOKS["bodyColor"] if SOLID else LOOKS["bodyColor2"], stroke="#000000", stroke_width=1))        
         elif (LOOKS["head"] == "tiger"):
-            head.append(draw.Path(d="M 141 104 L 162 140 L 164 105 Q 153 102 141 104 Z", fill="#00000080", stroke="#000000", stroke_width=1))        
-            head.append(draw.Path(d="M 168 106 L 170 135 L 186 113 Q 174 107 168 106 Z", fill="#00000080", stroke="#000000", stroke_width=1))        
-            head.append(draw.Path(d="M 132 106 L 150 135 L 114 113 Q 126 107 132 106 Z", fill="#00000080", stroke="#000000", stroke_width=1))        
+            head.append(draw.Path(d="M 141 104 L 162 140 L 164 105 Q 153 102 141 104 Z", fill=LOOKS["bodyColor"] if SOLID else "#00000080", stroke="#000000", stroke_width=1))        
+            head.append(draw.Path(d="M 168 106 L 170 135 L 186 113 Q 174 107 168 106 Z", fill=LOOKS["bodyColor"] if SOLID else "#00000080", stroke="#000000", stroke_width=1))        
+            head.append(draw.Path(d="M 132 106 L 150 135 L 114 113 Q 126 107 132 106 Z", fill=LOOKS["bodyColor"] if SOLID else "#00000080", stroke="#000000", stroke_width=1))        
         elif (LOOKS["head"] == "cat"):
             head.append(draw.Line(90, 190, 60, 180, stroke="#000000", stroke_width=1))        
             head.append(draw.Line(92, 200, 60, 200, stroke="#000000", stroke_width=1))        
             head.append(draw.Line(94, 210, 60, 220, stroke="#000000", stroke_width=1))        
         elif (LOOKS["head"] == "dual2"):
-            head.append(draw.Path(d="M 80 185 L 65 195 L 85 205 L 75 218 L 100 224", fill=LOOKS["bodyColor2"], stroke="#000000", stroke_width=1)) 
+            head.append(draw.Path(d="M 80 185 L 65 195 L 85 205 L 75 218 L 100 224", fill=LOOKS["bodyColor"] if SOLID else LOOKS["bodyColor2"], stroke="#000000", stroke_width=1)) 
     else:
         if (LOOKS["nose"] == "point"):
             head.append(draw.Path(d="M 78 175 C 78 271 222 271 242 175 L 216 175", fill=LOOKS["bodyColor"], stroke="#000000", stroke_width=1))
@@ -356,7 +391,7 @@ def generate_zoo_character(**kwargs):
             head.append(draw.Line(92, 200, 60, 200, stroke="#000000", stroke_width=1))        
             head.append(draw.Line(94, 210, 60, 220, stroke="#000000", stroke_width=1))        
     if (LOOKS["head"] == "hairy"):
-        head.append(draw.Path(d="M 120 110 L 145 132 L 150 121 L 166 132 L 167 120 L 186 130 L 180 110 C 170 101.25 130 101.25 120 110 Z", fill="#00000080", stroke="#000000", stroke_width=1))        
+        head.append(draw.Path(d="M 120 110 L 145 132 L 150 121 L 166 132 L 167 120 L 186 130 L 180 110 C 170 101.25 130 101.25 120 110 Z", fill=LOOKS["bodyColor"] if SOLID else "#00000080", stroke="#000000", stroke_width=1))        
 
     if (LOOKS["cap"]):
         cap = draw.Group()
@@ -461,7 +496,7 @@ def generate_zoo_character(**kwargs):
     d.append(eyeLP)
 
     # Save final character
-    file_path = Path(f'output/Gen-7_{labelValue:>09}.svg')
+    file_path = Path(f'output/Zoo-701_{labelValue:>09}.svg')
     file_path.parent.mkdir(parents=True, exist_ok=True)
     
     d.save_svg(file_path)
@@ -517,14 +552,14 @@ def generate_official_gen_7_character(n):
     ATT = {
         "species": get_zoo_species(n),
         "gender": get_zoo_gender(n),
-        "skin": brighten(int_to_hex(get_skin_color(n))),
+        "skin": get_skin_color(n),
         "clothes": brighten(int_to_hex(get_shirt_color(n))),
-        "has_cap": evil(n) and n != 0
+        "has_cap": has_cap(n) and n != 0
     }
     
     SKIN1 = ATT["skin"]
-    SKIN1 = hex_to_int(SKIN1) # color processing
-    if (ATT["species"] in [1, 3, 12]):
+    SKIN1 = SKIN1[0] # color processing
+    if (ATT["species"] in [1, 12]):
         SKIN1 &= 0xffbf5f
     elif (ATT["species"] in [18]):
         SKIN1 &= 0xffff3f
@@ -536,9 +571,10 @@ def generate_official_gen_7_character(n):
         SKIN2 = ((65536 * min(((SKIN2 & 0xff0000) >> 16) // 2 * 3, 255)) + ((256 * min(((SKIN2 & 0x00ff00) >> 8) // 2 * 3, 255)) + ((1 * min((SKIN2 & 0x0000ff) // 2 * 3, 255)))))
 
     SKIN2 = int_to_hex(SKIN2)
+    SOL = ATT["skin"][1]
     
     ATTRIBUTES = SPECIES_MAP[ATT["species"]]
-    generate_zoo_character(primary_color=SKIN1, secondary_color=SKIN2, cloth_color=ATT["clothes"], nose=ATTRIBUTES["nose"], tail=ATTRIBUTES["tail"], ear=ATTRIBUTES["ear"], head=ATTRIBUTES["head"], mouth=ATTRIBUTES["mouth"], supplements=ATTRIBUTES["supplements"], label=n, female=ATT["gender"] == 1, cap=ATT["has_cap"], official=True)
+    generate_zoo_character(primary_color=SKIN1, secondary_color=SKIN2, cloth_color=ATT["clothes"], nose=ATTRIBUTES["nose"], tail=ATTRIBUTES["tail"], ear=ATTRIBUTES["ear"], head=ATTRIBUTES["head"], mouth=ATTRIBUTES["mouth"], supplements=ATTRIBUTES["supplements"], label=n, female=ATT["gender"] == 1, cap=ATT["has_cap"], solid=SOL, official=True)
     
 if __name__ == "__main__": # Ensuring imports won't trigger it.
     print("Enter number or range (e.g. 42 or 4-8):")
