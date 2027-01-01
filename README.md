@@ -9,6 +9,10 @@ Code used for generating Character SVGs for The Zoo of Numbers Generation 7
    - drawsvg (`python3 -m pip install "drawsvg[all]"`, license: MIT)
    - svgpathtools (`python3 -m pip install svgpathtools`, license: MIT)
 
+## How to use
+
+When you run the script, you will be asked for a single number or range. A single number can be anything like `42` or `1234`, while a range can be like `51-100` or `1-10`. You should be cautious when choosing a range that is too big, as it may create a lot of clutter in the output folder. As a precaution, the program will ask you for your confirmation when attempting to generate a lot of files at once (500+ files).
+
 ## License
 
 The code used for generating The Zoo of Numbers Gen 7 characters are licensed under the MIT license. You may use the code for any purpose, as long as the copyright notice is included in your derivative.
