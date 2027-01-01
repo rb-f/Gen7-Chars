@@ -592,7 +592,7 @@ if __name__ == "__main__": # Ensuring imports won't trigger it.
         else:
             if (int(inp[0]) + 500 < int(inp[1])): # safety check so that users don't accidentally make too many files at once
                 if (input(f"This will generate {int(inp[1]) - int(inp[0]) + 1} files. Are you really sure? (y/n)").lower() != "y"):
-                    exit()
+                    sys.exit()
             for i in range(int(inp[0]), int(inp[1]) + 1):
                 generate_official_gen_7_character(i)
             
