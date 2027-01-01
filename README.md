@@ -11,7 +11,7 @@ Code used for generating Character SVGs for The Zoo of Numbers Generation 7
 
 ## How to use
 
-When you run the script, you will be asked for a single number or range. A single number can be anything like `42` or `1234`, while a range can be like `51-100` or `1-10`. You should be cautious when choosing a range that is too big, as it may create a lot of clutter in the output folder. As a precaution, the program will ask you for your confirmation when attempting to generate a lot of files at once (500+ files).
+When you run the script, you will be asked for a single number or range. A single number can be anything like `42` or `1234`, while a range can be like `51-100` or `1-10`. You should be cautious when choosing a range that is too big, as it may create a lot of clutter in the output folder. As a precaution, the program will ask you for your confirmation when attempting to generate a lot of files at once (500+ files). For your safety, you can only generate up to 10,000 files at once.
 
 ## License
 

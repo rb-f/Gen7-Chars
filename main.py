@@ -590,8 +590,13 @@ if __name__ == "__main__": # Ensuring imports won't trigger it.
         if (int(inp[1]) < int(inp[0])):
             print("No characters were generated.")
         else:
-            if (int(inp[0]) + 500 < int(inp[1])): # safety check so that users don't accidentally make too many files at once
-                if (input(f"This will generate {int(inp[1]) - int(inp[0]) + 1} files. Are you really sure? (y/n)").lower() != "y"):
+            count = int(inp[1]) - int(inp[0]) + 1
+            if (count > 500): # safety check so that users don't accidentally make too many files at once
+                if (count <= 10000):
+                    if (input(f"This will generate {count} files. Are you really sure? (y/n): ").lower() != "y"):
+                        sys.exit()
+                else:
+                    print("You can only generate up to 10,000 files at once.")
                     sys.exit()
             for i in range(int(inp[0]), int(inp[1]) + 1):
                 generate_official_gen_7_character(i)
