@@ -8,6 +8,8 @@ Code used for generating Character SVGs for The Zoo of Numbers Generation 7
 - The following Python libraries:
    - drawsvg (`python3 -m pip install "drawsvg[all]"`, license: MIT)
    - svgpathtools (`python3 -m pip install svgpathtools`, license: MIT)
+   
+You should use the Latest release for receiving improvements. We do not support using older versions as they may contain unpatched unexpected behavior.
 
 ## How to use
 
