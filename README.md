@@ -15,6 +15,15 @@ You should use the Latest release for receiving improvements. We do not support 
 
 When you run the script, you will be asked for a single number or range. A single number can be anything like `42` or `1234`, while a range can be like `51-100` or `1-10`. You should be cautious when choosing a range that is too big, as it may create a lot of clutter in the output folder. As a precaution, the program will ask you for your confirmation when attempting to generate a lot of files at once (500+ files). For your safety, you can only generate up to 10,000 files at once.
 
+### Example Output
+
+| Value | Output |
+| --- | --- |
+| 5 | ![Output of 5](samples/5.svg) |
+| 83 | ![Output of 83](samples/83.svg) |
+
+That's cute, isn't it?
+
 ## License
 
 The code used for generating The Zoo of Numbers Gen 7 characters are licensed under the MIT license. You may use the code for any purpose, as long as the copyright notice is included in your derivative.

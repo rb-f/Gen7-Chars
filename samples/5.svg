@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="300" height="440" viewBox="0 0 300 440">
+<defs>
+</defs>
+<!-- The Zoo of Numbers Gen 7 Character -->
+<!-- This is an official The Zoo of Numbers character, licensed under CC BY-4.0 -->
+<!-- A copy of CC BY-4.0 is available here: https://creativecommons.org/licenses/by/4.0/ -->
+<g>
+<path d="M 140 350 Q 90 380 35 365 Q 65 370 115 350" fill="#e32c46" stroke="#000000" stroke-width="1" />
+<path d="M 40 355 Q 30 345 35 365 Q 25 378 42 370 Q 48 380 48 367 Q 55 352 40 355 Z" fill="#000000" stroke="#000000" stroke-width="1" />
+</g>
+<g>
+<path d="M 172 340 L 175 440 L 155 440 L 158 340" fill="#e32c46" stroke="#000000" stroke-width="1" />
+</g>
+<g>
+<path d="M 128 340 L 125 440 L 145 440 L 142 340" fill="#e32c46" stroke="#000000" stroke-width="1" />
+</g>
+<g>
+<path d="M 169.95442325903662,254.4790554669992 L 184.36481776669302,353.4807753012208 L 204.0609728269372,350.0078117478822 L 183.74173180120755,252.04798097966219" fill="#e32c46" stroke="#000000" stroke-width="1" />
+<path d="M 168.62231915069054,252.68308813864172 L 174.4644674009792,314.60940971373327 L 200.0694689792966,310.0945570943931 L 184.3792431988859,249.90471729597084" fill="#d7b7da" stroke="#000000" stroke-width="1" />
+</g>
+<circle cx="70" cy="135" r="49" fill="#e32c46" stroke="#000000" stroke-width="1" />
+<circle cx="230" cy="135" r="49" fill="#e32c46" stroke="#000000" stroke-width="1" />
+<g>
+<rect x="115" y="235" width="70" height="125" fill="#d7b7da" stroke="#000000" stroke-width="1" />
+</g>
+<g>
+<path d="M 148.0,290.0 L 164.0,290.0 L 164.0,293.0 L 152.0,293.0 L 152.0,300.5 C 156.0,298.0 164.0,299.0 164.0,308.0 C 164.0,312.0 160.0,314.0 156.0,314.0 C 152.0,314.0 148.0,312.0 148.0,307.0 L 152.0,307.0 C 152.0,310.0 154.0,311.0 156.0,311.0 C 158.0,311.0 160.0,310.0 160.0,307.0 C 160.0,304.0 157.0,300.5 152.0,304.0 L 148.0,304.0 L 148.0,290.0" fill="#000000" />
+</g>
+<g>
+<path d="M 117.95442325903663,255.5209445330008 L 97.63518223330696,353.4807753012208 L 117.33133729355113,356.9537388545594 L 131.74173180120755,257.95201902033784" fill="#e32c46" stroke="#000000" stroke-width="1" />
+<path d="M 117.31691186135828,253.37768084930946 L 101.62668608094756,313.56752064773167 L 127.23168765926496,318.0823732670719 L 133.0738359095536,256.15605169198034" fill="#d7b7da" stroke="#000000" stroke-width="1" />
+</g>
+<g>
+<circle cx="150" cy="175" r="72" fill="#e32c46" stroke="#000000" stroke-width="1" />
+</g>
+<g>
+<path d="M 105 120 H 195 C 180 80 120 80 105 120 Z" fill="#d7b7da" stroke="#000000" stroke-width="1" />
+<path d="M 135 120 H 195 C 215 130 145 130 125 120 Z" fill="#d7b7da" stroke="#000000" stroke-width="1" />
+</g>
+<path d="M 112 204 C 116 213 130 228 152 214" fill="transparent" stroke="#000000" stroke-width="1" />
+<circle cx="188" cy="163" r="24" fill="#ffffff" stroke="#000000" stroke-width="1" />
+<g>
+<path d="M 175 190 L 200 186 L 175 202" fill="#fdfdc0" stroke="#000000" stroke-width="1" />
+<path d="M 160 185 Q 205 195 250 185 L 240 195 L 250 201 Q 205 211 160 201" fill="#e32c46" stroke="#000000" stroke-width="1" />
+<path d="M 145 190 L 170 186 L 145 202" fill="#fdfdc0" stroke="#000000" stroke-width="1" />
+</g>
+<circle cx="188" cy="163" r="12" fill="#000000" stroke="#000000" stroke-width="1" />
+<circle cx="138" cy="163" r="24" fill="#ffffff" stroke="#000000" stroke-width="1" />
+<circle cx="138" cy="163" r="12" fill="#000000" stroke="#000000" stroke-width="1" />
+</svg>
