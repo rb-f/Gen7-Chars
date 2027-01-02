@@ -581,7 +581,8 @@ if __name__ == "__main__": # Ensuring imports won't trigger it.
     print("Enter number or range (e.g. 42 or 4-8):")
     inp = input("> ")
     
-    inp = inp.replace(" ", "")
+    inp = inp.replace(" -", "-")
+    inp = inp.replace("- ", "-")
     
     try:
         if not "-" in inp:
@@ -590,10 +591,10 @@ if __name__ == "__main__": # Ensuring imports won't trigger it.
             else:
                 generate_official_gen_7_character(int(inp))
 
-            print("Characters generated in 'output' folder.")
+                print("Characters generated in 'output' folder.")
         else:
             inp = inp.split("-")
-            if (not inp[0].isdigit() or not inp[1].isdigit()):
+            if (len(inp) > 2 or not inp[0].isdigit() or not inp[1].isdigit()):
                 print("Invalid range.")
             elif (int(inp[1]) < int(inp[0])):
                 print("No characters were generated.")
