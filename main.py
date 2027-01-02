@@ -581,24 +581,36 @@ if __name__ == "__main__": # Ensuring imports won't trigger it.
     print("Enter number or range (e.g. 42 or 4-8):")
     inp = input("> ")
     
-    if not "-" in inp:
-        generate_official_gen_7_character(int(inp))
+    inp = inp.replace(" ", "")
+    
+    try:
+        if not "-" in inp:
+            if (int(inp) > 10**12):
+                print("Value too big.")
+            else:
+                generate_official_gen_7_character(int(inp))
 
-        print("Characters generated in 'output' folder.")
-    else:
-        inp = inp.split("-")
-        if (int(inp[1]) < int(inp[0])):
-            print("No characters were generated.")
-        else:
-            count = int(inp[1]) - int(inp[0]) + 1
-            if (count > 500): # safety check so that users don't accidentally make too many files at once
-                if (count <= 10000):
-                    if (input(f"This will generate {count} files. Are you really sure? (y/n): ").lower() != "y"):
-                        sys.exit()
-                else:
-                    print("You can only generate up to 10,000 files at once.")
-                    sys.exit()
-            for i in range(int(inp[0]), int(inp[1]) + 1):
-                generate_official_gen_7_character(i)
-            
             print("Characters generated in 'output' folder.")
+        else:
+            inp = inp.split("-")
+            if (not inp[0].isdigit() or not inp[1].isdigit()):
+                print("Invalid range.")
+            elif (int(inp[1]) < int(inp[0])):
+                print("No characters were generated.")
+            elif (int(inp[1]) > 10**12):
+                print("Value too big.")
+            else:
+                count = int(inp[1]) - int(inp[0]) + 1
+                if (count > 500): # safety check so that users don't accidentally make too many files at once
+                    if (count <= 10000):
+                        if (input(f"This will generate {count} files. Are you really sure? (y/n): ").lower() != "y"):
+                            sys.exit()
+                    else:
+                        print("You can only generate up to 10,000 files at once.")
+                        sys.exit()
+                for i in range(int(inp[0]), int(inp[1]) + 1):
+                    generate_official_gen_7_character(i)
+                
+                print("Characters generated in 'output' folder.")
+    except:
+        print("Invalid value.")
