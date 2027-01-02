@@ -31,7 +31,7 @@ The code used for generating The Zoo of Numbers Gen 7 characters are licensed un
 ```
 MIT License
 
-Copyright (c) 2026 rb-f
+Copyright (c) 2027 rb-f
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

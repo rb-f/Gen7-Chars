@@ -1,4 +1,4 @@
-# Copyright (c) 2026 rb-f
+# Copyright (c) 2027 rb-f
 # The code used for generating The Zoo of Numbers Gen 7 characters are
 # licensed under the MIT license. You may use the code for any purpose,
 # as long as the copyright notice is included in your derivative.
