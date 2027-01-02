@@ -13,6 +13,7 @@
 # - svgpathtools (python3 -m pip install svgpathtools, MIT-licensed) 
 
 import sys
+import time
 from pathlib import Path
 try:
     import drawsvg as draw
@@ -611,6 +612,8 @@ if __name__ == "__main__": # Ensuring imports won't trigger it.
                         sys.exit()
                 for i in range(int(inp[0]), int(inp[1]) + 1):
                     generate_official_gen_7_character(i)
+                    if (i % 100 == 0): # Rate-limiting to slow down generation; improving performance for the system
+                        time.sleep(0.5)
                 
                 print("Characters generated in 'output' folder.")
     except:
